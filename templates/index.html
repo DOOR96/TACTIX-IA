@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TACTIX AI | Vulnerability Intelligence</title>
+<style>
+:root{--bg:#080d18;--panel:#101827;--panel2:#141f31;--line:#26344a;--text:#e8eef8;--muted:#8ea0b9;--blue:#39a7ff;--cyan:#42d5d0;--red:#ff5d6c;--orange:#ffad5c;--yellow:#f4d35e;--green:#48d597}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif}.app{min-height:100vh;display:grid;grid-template-columns:238px 1fr}
+aside{background:#0c1422;border-right:1px solid var(--line);padding:26px 17px}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 30px}.brand-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:#06111f;font-size:21px;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--blue))}.brand strong{display:block;letter-spacing:1.7px;font-size:16px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.4px}.nav-label{color:#61748f;font-size:10px;letter-spacing:1.6px;padding:15px 10px 9px}.nav-item{display:flex;gap:11px;align-items:center;padding:12px 11px;border-radius:8px;color:#a9b8cc;font-size:13px;margin:3px 0;cursor:pointer}.nav-item span{width:18px;text-align:center;color:var(--cyan)}.nav-item.active,.nav-item:hover{color:#eaf6ff;background:#142b45;border:1px solid #1d456a}.side-foot{margin:45px 8px 0;color:#6f829c;font-size:11px;line-height:1.7}
+main{padding:28px 34px 40px;max-width:1600px;width:100%;margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:23px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:700}h1{margin:7px 0 5px;font-size:27px}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap}button,.button{border:1px solid var(--line);color:var(--text);background:var(--panel2);border-radius:8px;padding:11px 15px;font-weight:600;font-size:12px;cursor:pointer;text-decoration:none}button:hover,.button:hover{border-color:var(--blue)}button.primary{background:linear-gradient(110deg,#167bd1,#1b9bb8);border:0;color:white}button:disabled{opacity:.55;cursor:not-allowed}.statusline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin-top:12px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px #48d59788}.dot.busy{background:var(--orange)}
+.sourcebar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#102238;border:1px solid #214363;border-radius:9px;padding:12px 15px;margin:0 0 17px}.source-left{display:flex;align-items:center;gap:11px}.source-symbol{width:30px;height:30px;display:grid;place-items:center;background:#1b3b59;color:#72d9ff;border-radius:8px}.source-title{font-size:12px;font-weight:700}.source-url{font-size:10px;color:#91a9c4;margin-top:3px;overflow-wrap:anywhere}.source-meta{text-align:right;color:#9fb3ca;font-size:10px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card{background:linear-gradient(145deg,#121d2d,#0f1725);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.metric-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#1a2d43;color:var(--cyan)}.metric-value{font-size:29px;font-weight:700;margin-top:13px}.metric-note{color:#74869f;font-size:11px;margin-top:4px}.critical{color:var(--red)}.high{color:var(--orange)}.medium{color:var(--yellow)}.low{color:var(--green)}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:17px;overflow:hidden}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}h2{margin:0;font-size:15px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:11px}.tools{display:flex;gap:9px;flex-wrap:wrap;padding:14px 18px}input,select{background:#0b1320;border:1px solid var(--line);border-radius:7px;color:var(--text);padding:10px 11px;font-size:12px;outline:none}input{min-width:210px;flex:1}select{min-width:140px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:1050px}th{text-align:left;color:#8295af;font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:12px 18px;background:#0d1624}td{padding:14px 18px;border-top:1px solid #202d40;font-size:12px;color:#c8d3e2}tr:hover td{background:#142033}.cve{color:#63c3ff;font-weight:700;text-decoration:none}.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700;background:#263448}.pill.critical{background:#512632;color:#ff8792}.pill.high{background:#4c3526;color:#ffbd7d}.pill.medium{background:#4b4325;color:#f5dc76}.pill.low{background:#1d443b;color:#7de2b9}.empty{text-align:center;color:var(--muted);padding:35px 15px}.footer{color:#657994;font-size:10px;text-align:center;padding:22px 0}.error{color:#ff8792;font-size:12px;padding:0 20px 15px}.view{display:none}.view.active{display:block}.history-status{font-weight:700}.history-status.SUCCESS{color:var(--green)}.history-status.ERROR{color:var(--red)}.timezone{color:var(--cyan);font-size:10px;margin-top:5px}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#020711cc;padding:20px;align-items:center;justify-content:center}.modal.show{display:flex}.modal-box{width:min(680px,100%);max-height:85vh;overflow:auto;background:#111c2b;border:1px solid #34465f;border-radius:13px;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-box p{color:#bdcadd;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{display:none}main{padding:22px 16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{flex-direction:column}.sourcebar{align-items:flex-start;flex-direction:column}.source-meta{text-align:left}}@media(max-width:480px){.grid{gap:9px}.card{padding:13px}.metric-value{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="brand-icon">T</div><div><strong>TACTIX AI</strong><small>VULNERABILITY INTEL</small></div></div>
+  <div class="nav-label">PLATAFORMA</div>
+  <div class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')"><span>▦</span> Panel principal</div>
+  <div class="nav-item" data-view="vulnerabilities" onclick="navigate('vulnerabilities')"><span>⌕</span> Vulnerabilidades</div>
+  <div class="nav-item" data-view="history" onclick="navigate('history')"><span>◷</span> Historial de consultas</div>
+  <div class="nav-label">FUENTE DE DATOS</div>
+  <div class="nav-item" onclick="showSource()"><span>◎</span> NIST National Vulnerability Database</div>
+  <div class="side-foot">TACTIX AI · NVD Collector<br>Desarrollado por Esteban Martinez<br>Hora local: Colombia (UTC−05:00)</div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">SECURITY OPERATIONS / THREAT INTELLIGENCE</div>
+      <h1 id="pageTitle">Security Overview</h1>
+      <div class="sub" id="pageSubtitle">Monitoreo multi-fuente de vulnerabilidades publicadas en las últimas 24 horas.</div>
+      <div class="statusline"><span id="statusDot" class="dot"></span><span id="statusText">Cargando estado...</span></div>
+      <div class="timezone">HORA COLOMBIA · <span id="colombiaClock">--:--:--</span> · America/Bogota</div>
+    </div>
+    <div class="actions">
+      <button onclick="loadData()">↻ Actualizar</button>
+      <button onclick="exportJson()">↓ Exportar JSON</button>
+      <button class="primary" id="scanBtn" onclick="startScan()">▶ Ejecutar consulta NVD</button>
+    </div>
+  </div>
+
+  <div class="sourcebar">
+    <div class="source-left"><div class="source-symbol">◎</div><div><div class="source-title">FUENTES DE INTELIGENCIA: 10 CONECTORES CONFIGURADOS</div><div class="source-url">NVD · CISA KEV · FIRST EPSS · OSV · GitHub · Red Hat · Ubuntu · Debian · CIRCL · CVE.org</div></div></div>
+    <div class="source-meta">Ventana de consulta: últimas 24 horas<br>Conectores independientes · Hora Colombia (UTC−05:00)</div>
+  </div>
+
+  <section id="dashboardView" class="view active">
+    <div class="grid">
+      <div class="card"><div class="metric-top">TOTAL CVE <span class="metric-icon">▤</span></div><div class="metric-value" id="total">0</div><div class="metric-note">Registros cargados</div></div>
+      <div class="card"><div class="metric-top">CRÍTICAS <span class="metric-icon">!</span></div><div class="metric-value critical" id="critical">0</div><div class="metric-note">Severidad crítica</div></div>
+      <div class="card"><div class="metric-top">ALTAS <span class="metric-icon">▲</span></div><div class="metric-value high" id="high">0</div><div class="metric-note">Severidad alta</div></div>
+      <div class="card"><div class="metric-top">MEDIAS / BAJAS <span class="metric-icon">◈</span></div><div class="metric-value medium" id="mediumLow">0</div><div class="metric-note">Severidad media y baja</div></div>
+    </div>
+    <section class="section">
+      <div class="section-head"><div><h2>Vulnerability Intelligence Feed</h2><p>Resultados obtenidos desde la API oficial de NIST NVD.</p></div><span class="pill" id="recordCount">0 RESULTADOS</span></div>
+      <div class="tools">
+        <input id="searchDash" type="search" placeholder="Buscar por CVE o descripción..." oninput="syncSearch(this.value)">
+        <select id="severityDash" onchange="syncSeverity(this.value)"><option value="ALL">Todas las severidades</option><option value="CRITICAL">Crítica</option><option value="HIGH">Alta</option><option value="MEDIUM">Media</option><option value="LOW">Baja</option><option value="UNKNOWN">Sin clasificar</option></select>
+        <select id="sortDash" onchange="syncSort(this.value)"><option value="newest">Más recientes</option><option value="score">Mayor CVSS</option><option value="oldest">Más antiguas</option></select>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Identificador</th><th>Fabricante / producto afectado</th><th>CVSS</th><th>Severidad</th><th>Publicado (Colombia)</th><th>Fuente</th><th>Detalle</th></tr></thead><tbody id="vulnBody"><tr><td colspan="7" class="empty">Cargando vulnerabilidades...</td></tr></tbody></table></div>
+      <div id="errorBox" class="error"></div>
+    </section>
+  </section>
+
+  <section id="vulnerabilitiesView" class="view">
+    <section class="section">
+      <div class="section-head"><div><h2>Gestión y consulta de vulnerabilidades</h2><p>Filtra los CVE recolectados por identificador, descripción y severidad.</p></div><span class="pill" id="recordCount2">0 RESULTADOS</span></div>
+      <div class="tools">
+        <input id="searchVuln" type="search" placeholder="Buscar CVE o palabra clave..." oninput="syncSearch(this.value)">
+        <select id="severityVuln" onchange="syncSeverity(this.value)"><option value="ALL">Todas las severidades</option><option value="CRITICAL">Crítica</option><option value="HIGH">Alta</option><option value="MEDIUM">Media</option><option value="LOW">Baja</option><option value="UNKNOWN">Sin clasificar</option></select>
+        <select id="sortVuln" onchange="syncSort(this.value)"><option value="newest">Más recientes</option><option value="score">Mayor CVSS</option><option value="oldest">Más antiguas</option></select>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Identificador</th><th>Fabricante / producto afectado</th><th>CVSS</th><th>Severidad</th><th>Publicado (Colombia)</th><th>Fuente</th><th>Detalle</th></tr></thead><tbody id="vulnBody2"><tr><td colspan="7" class="empty">Cargando vulnerabilidades...</td></tr></tbody></table></div>
+    </section>
+  </section>
+
+  <section id="historyView" class="view">
+    <section class="section">
+      <div class="section-head"><div><h2>Historial de consultas</h2><p>Registro local de las ejecuciones realizadas desde esta aplicación.</p></div><button onclick="loadHistory()">↻ Actualizar historial</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Fecha y hora de inicio (Colombia)</th><th>Finalización (Colombia)</th><th>Registros</th><th>Estado</th><th>Fuente</th><th>Detalle</th></tr></thead><tbody id="historyBody"><tr><td colspan="7" class="empty">Cargando historial...</td></tr></tbody></table></div>
+    </section>
+  </section>
+  <section class="section" id="sourcesSection">
+    <div class="section-head"><div><h2>Fuentes de inteligencia integradas</h2><p>Estado de conectividad y función de cada API / feed configurado.</p></div><button onclick="loadSources()">↻ Actualizar fuentes</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Fuente</th><th>Tipo</th><th>Función</th><th>Estado</th><th>Última consulta (Colombia)</th><th>Registros</th></tr></thead><tbody id="sourcesBody"><tr><td colspan="6" class="empty">Consultando estado de fuentes...</td></tr></tbody></table></div>
+  </section>
+  <div class="footer">TACTIX AI · Desarrollado por Esteban Martinez · Inteligencia de vulnerabilidades</div>
+</main>
+</div>
+
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()"><div class="modal-box">
+  <div class="modal-head"><h2 id="modalTitle">Detalle CVE</h2><button onclick="closeModal()">✕ Cerrar</button></div>
+  <p id="modalDescription"></p><p><b>CVSS:</b> <span id="modalCvss"></span></p><p><b>Severidad:</b> <span id="modalSeverity"></span></p><p><b>Fabricante / producto:</b> <span id="modalManufacturer"></span></p><p><b>EPSS:</b> <span id="modalEpss"></span> · <b>Explotada (CISA KEV):</b> <span id="modalKev"></span></p>
+  <p><b>Publicado (Colombia):</b> <span id="modalPublished"></span></p><p><b>Última modificación (Colombia):</b> <span id="modalModified"></span></p>
+  <a class="button" id="modalUrl" href="#" target="_blank" rel="noopener">Abrir ficha oficial NVD ↗</a>
+</div></div>
+<script>
+let vulnerabilities=[], currentSearch="", currentSeverity="ALL", currentSort="newest", scanWasRunning=false;
+const timezone="America/Bogota";
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function severityClass(v){const s=String(v||"UNKNOWN").toUpperCase();return ["CRITICAL","HIGH","MEDIUM","LOW"].includes(s)?s.toLowerCase():"";}
+function formatDate(v){if(!v)return "—";const d=new Date(v);return Number.isNaN(d.getTime())?v:d.toLocaleString("es-CO",{timeZone:timezone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});}
+function updateClock(){document.getElementById("colombiaClock").textContent=new Intl.DateTimeFormat("es-CO",{timeZone:timezone,dateStyle:"short",timeStyle:"medium",hourCycle:"h23"}).format(new Date());}
+function updateMetrics(){const count=s=>vulnerabilities.filter(v=>String(v.severity).toUpperCase()===s).length;document.getElementById("total").textContent=vulnerabilities.length;document.getElementById("critical").textContent=count("CRITICAL");document.getElementById("high").textContent=count("HIGH");document.getElementById("mediumLow").textContent=count("MEDIUM")+count("LOW");}
+function syncSearch(v){currentSearch=v;["searchDash","searchVuln"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v;});renderTables();}
+function syncSeverity(v){currentSeverity=v;["severityDash","severityVuln"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v;});renderTables();}
+function syncSort(v){currentSort=v;["sortDash","sortVuln"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v;});renderTables();}
+function renderTables(){
+ let rows=vulnerabilities.filter(v=>{const sev=String(v.severity||"UNKNOWN").toUpperCase();return(currentSeverity==="ALL"||sev===currentSeverity)&&(!currentSearch||`${v.cve} ${v.description}`.toLowerCase().includes(currentSearch.toLowerCase()));});
+ rows.sort((a,b)=>currentSort==="score"?(Number(b.cvss)||-1)-(Number(a.cvss)||-1):currentSort==="newest"?new Date(b.published||0)-new Date(a.published||0):new Date(a.published||0)-new Date(b.published||0));
+ const html=rows.length?rows.map(v=>{const i=vulnerabilities.indexOf(v),sev=String(v.severity||"UNKNOWN").toUpperCase();return `<tr><td><a class="cve" href="${safe(v.url)}" target="_blank" rel="noopener">${safe(v.cve||"Sin ID")}</a></td><td>${safe(v.manufacturer_display || (v.manufacturer||[]).join("; ") || "No identificado")}</td><td>${v.cvss??"N/D"}</td><td><span class="pill ${severityClass(sev)}">${safe(sev)}</span></td><td>${safe(formatDate(v.published))}</td><td>${safe(v.source_display || (Array.isArray(v.source)?v.source.join(", "):(v.source||"NIST NVD")))}</td><td><button onclick="showDetail(${i})">Ver detalle</button></td></tr>`;}).join(""):'<tr><td colspan="7" class="empty">No hay resultados para los filtros seleccionados.</td></tr>';
+ ["vulnBody","vulnBody2"].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=html;});
+ ["recordCount","recordCount2"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=`${rows.length} RESULTADOS`;});
+}
+async function loadData(){try{const r=await fetch("/api/vulnerabilities");if(!r.ok)throw Error("No se pudieron cargar los resultados.");vulnerabilities=await r.json();updateMetrics();renderTables();await loadStatus();}catch(e){document.getElementById("errorBox").textContent=e.message;}}
+async function loadStatus(){const r=await fetch("/api/status"),s=await r.json();document.getElementById("statusDot").classList.toggle("busy",s.running);document.getElementById("statusText").textContent=s.message||"Estado desconocido";const b=document.getElementById("scanBtn");b.disabled=s.running;b.textContent=s.running?"◌ Consultando NVD...":"▶ Ejecutar consulta NVD";if(s.error)document.getElementById("errorBox").textContent=s.error;if(scanWasRunning&&!s.running){await loadDataOnly();await loadHistory();await loadSources();}scanWasRunning=s.running;}
+async function loadDataOnly(){const r=await fetch("/api/vulnerabilities");vulnerabilities=await r.json();updateMetrics();renderTables();}
+async function startScan(){const b=document.getElementById("scanBtn");b.disabled=true;document.getElementById("errorBox").textContent="";try{const r=await fetch("/api/scan",{method:"POST"}),d=await r.json();if(!r.ok)throw Error(d.message||"No se pudo iniciar la consulta.");scanWasRunning=true;await loadStatus();}catch(e){document.getElementById("errorBox").textContent=e.message;b.disabled=false;}}
+async function loadHistory(){const body=document.getElementById("historyBody");try{const r=await fetch("/api/history"),items=await r.json();if(!items.length){body.innerHTML='<tr><td colspan="7" class="empty">Aún no hay consultas registradas. Ejecuta una consulta NVD para crear el primer registro.</td></tr>';return;}body.innerHTML=items.map((h,i)=>`<tr><td>${safe(formatDate(h.started_at))}</td><td>${safe(formatDate(h.finished_at))}</td><td>${h.count??0}</td><td><span class="history-status ${safe(h.status)}">${safe(h.status)}</span></td><td>NIST NVD</td><td><button onclick="showHistoryDetail(${i})">Ver detalle</button></td></tr>`).join("");window.historyItems=items;}catch(e){body.innerHTML=`<tr><td colspan="7" class="empty">${safe(e.message)}</td></tr>`;}}
+async function loadSources(){const body=document.getElementById("sourcesBody");if(!body)return;try{const r=await fetch("/api/sources");if(!r.ok)throw Error("No se pudo consultar el estado de las fuentes");const items=await r.json();body.innerHTML=items.map(s=>`<tr><td><b>${safe(s.name)}</b><div class="source-url">${safe(s.url)}</div></td><td>${safe(s.type)}</td><td>${safe(s.role)}</td><td><span class="pill ${s.status==="OK"?"low":s.status==="ERROR"?"critical":"medium"}">${safe(s.status)}</span><div class="metric-note">${safe(s.message)}</div></td><td>${safe(formatDate(s.last_sync))}</td><td>${s.count??0}</td></tr>`).join("");}catch(e){body.innerHTML=`<tr><td colspan="6" class="empty">${safe(e.message)}</td></tr>`;}}
+function showHistoryDetail(i){const h=(window.historyItems||[])[i];if(!h)return;document.getElementById("modalTitle").textContent="Detalle de consulta";document.getElementById("modalDescription").textContent=h.message||"Sin detalle";document.getElementById("modalCvss").textContent=h.count??0;document.getElementById("modalSeverity").textContent=h.status||"—";document.getElementById("modalPublished").textContent=formatDate(h.started_at);document.getElementById("modalModified").textContent=formatDate(h.finished_at);document.getElementById("modalUrl").href=h.endpoint||"https://nvd.nist.gov/";document.getElementById("modalUrl").textContent="Abrir API oficial NVD ↗";document.getElementById("detailModal").classList.add("show");}
+function showDetail(i){const v=vulnerabilities[i];if(!v)return;document.getElementById("modalTitle").textContent=v.cve||"Detalle CVE";document.getElementById("modalDescription").textContent=v.description||"Descripción no disponible";document.getElementById("modalCvss").textContent=`${v.cvss??"N/D"} ${v.cvss_version?"(CVSS "+v.cvss_version+")":""}`;document.getElementById("modalSeverity").textContent=v.severity||"UNKNOWN";document.getElementById("modalManufacturer").textContent=(v.manufacturer||[]).join("; ")||"No identificado";document.getElementById("modalEpss").textContent=v.epss??"N/D";document.getElementById("modalKev").textContent=v.known_exploited?"Sí":"No";document.getElementById("modalPublished").textContent=formatDate(v.published);document.getElementById("modalModified").textContent=formatDate(v.lastModified);document.getElementById("modalUrl").href=v.url||"#";document.getElementById("modalUrl").textContent="Abrir ficha oficial NVD ↗";document.getElementById("detailModal").classList.add("show");}
+function closeModal(){document.getElementById("detailModal").classList.remove("show");}
+function exportJson(){const blob=new Blob([JSON.stringify(vulnerabilities,null,4)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="tactix_nvd_24h.json";a.click();URL.revokeObjectURL(url);}
+function navigate(view){document.querySelectorAll(".view").forEach(e=>e.classList.remove("active"));document.getElementById(view+"View").classList.add("active");document.querySelectorAll(".nav-item[data-view]").forEach(e=>e.classList.toggle("active",e.dataset.view===view));const titles={dashboard:["Security Overview","Monitoreo multi-fuente de vulnerabilidades publicadas en las últimas 24 horas."],vulnerabilities:["Vulnerability Management","Consulta y filtrado de vulnerabilidades recolectadas."],history:["Scan History","Historial local de consultas realizadas a NIST NVD."]};document.getElementById("pageTitle").textContent=titles[view][0];document.getElementById("pageSubtitle").textContent=titles[view][1];if(view==="history")loadHistory();if(view==="vulnerabilities")renderTables();}
+function showSource(){document.getElementById("modalTitle").textContent="Fuente oficial de consulta";document.getElementById("modalDescription").textContent="TACTIX AI consulta la API REST CVE 2.0 de NIST NVD como fuente primaria y conectores de enriquecimiento para CISA KEV, FIRST EPSS, OSV, GitHub Advisory Database, Red Hat, Ubuntu, Debian, CIRCL y CVE.org. El rango de publicación solicitado comprende las últimas 24 horas. NVD recibe los parámetros de fecha en UTC; la interfaz convierte las fechas y horas a America/Bogota para su visualización.";document.getElementById("modalCvss").textContent="NIST NVD";document.getElementById("modalSeverity").textContent="API REST CVE 2.0";document.getElementById("modalPublished").textContent="Ventana móvil de 24 horas";document.getElementById("modalModified").textContent="America/Bogota (UTC−05:00)";document.getElementById("modalUrl").href="https://services.nvd.nist.gov/rest/json/cves/2.0";document.getElementById("modalUrl").textContent="Abrir API oficial ↗";document.getElementById("detailModal").classList.add("show");}
+loadData();loadHistory();loadSources();updateClock();setInterval(updateClock,1000);setInterval(loadStatus,2500);
+</script>
+</body>
+</html>
